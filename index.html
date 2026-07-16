@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bora Ganhar — responda e receba no PIX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6E9;
+    --cream-deep:#FFEFD6;
+    --ink:#241E4E;
+    --ink-soft:#4A4477;
+    --pink:#FF3E7F;
+    --pink-deep:#E11F63;
+    --mint:#00C48C;
+    --mint-deep:#00A876;
+    --sun:#FFC93C;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2',cursive;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.05;
+  }
+  a{text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,246,233,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--ink);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  .logo{
+    font-family:'Baloo 2',cursive; font-weight:800; font-size:1.4rem;
+    color:var(--ink); display:flex; align-items:center; gap:8px;
+  }
+  .logo span{color:var(--pink);}
+  .nav-cta{
+    background:var(--ink); color:var(--cream); font-weight:700;
+    padding:10px 20px; border-radius:999px; font-size:0.9rem;
+    border:2px solid var(--ink);
+    transition:transform .15s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:72px 0 60px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--white); border:2px solid var(--ink);
+    padding:6px 14px; border-radius:999px;
+    font-size:0.8rem; font-weight:700; color:var(--ink);
+    margin-bottom:20px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    margin-bottom:20px;
+  }
+  .hero h1 .hl{
+    background:linear-gradient(180deg, transparent 62%, var(--sun) 62%);
+  }
+  .hero p.lead{
+    font-size:1.15rem; color:var(--ink-soft); max-width:480px; margin-bottom:30px;
+    font-weight:500;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px;}
+  .btn-primary{
+    background:var(--mint); color:var(--white); font-weight:700;
+    padding:16px 28px; border-radius:16px; font-size:1.05rem;
+    border:2px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
+  .btn-ghost{
+    background:transparent; color:var(--ink); font-weight:700;
+    padding:16px 22px; border-radius:16px; font-size:1.05rem;
+    border:2px solid var(--ink);
+  }
+  .trust-row{display:flex; gap:22px; flex-wrap:wrap; color:var(--ink-soft); font-size:0.85rem; font-weight:600;}
+  .trust-row span{display:flex; align-items:center; gap:6px;}
+
+  /* ---------- CHAT MOCK (signature element) ---------- */
+  .phone{
+    position:relative;
+    background:var(--ink);
+    border-radius:36px;
+    padding:14px;
+    width:100%;
+    max-width:340px;
+    margin:0 auto;
+    box-shadow:10px 10px 0 var(--pink);
+    transform:rotate(2deg);
+  }
+  .phone-screen{
+    background:#EDE7DA;
+    border-radius:24px;
+    padding:16px 14px 20px;
+    min-height:460px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .phone-header{
+    display:flex; align-items:center; gap:10px; padding-bottom:10px; margin-bottom:6px;
+    border-bottom:1px solid #d8d0be;
+  }
+  .avatar{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--pink); display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem;
+  }
+  .phone-header b{font-family:'Baloo 2'; font-size:0.95rem;}
+  .phone-header small{display:block; color:#6b7280; font-size:0.7rem;}
+  .bubble{
+    max-width:80%; padding:10px 14px; border-radius:16px; font-size:0.85rem; font-weight:600;
+    animation:rise .5s ease both;
+  }
+  .bubble.them{
+    background:var(--white); align-self:flex-start; border-bottom-left-radius:4px;
+    color:var(--ink);
+  }
+  .bubble.me{
+    background:var(--mint); color:var(--white); align-self:flex-end; border-bottom-right-radius:4px;
+  }
+  .bubble.pix{
+    background:var(--sun); align-self:flex-start; border-bottom-left-radius:4px;
+    color:var(--ink); font-family:'Baloo 2'; font-size:0.95rem;
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+  .bubble:nth-child(2){animation-delay:.1s;}
+  .bubble:nth-child(3){animation-delay:.4s;}
+  .bubble:nth-child(4){animation-delay:.8s;}
+  .bubble:nth-child(5){animation-delay:1.2s;}
+  .notch{
+    position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    width:70px; height:18px; background:var(--ink); border-radius:0 0 12px 12px;
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .phone{transform:rotate(0deg); margin-top:20px;}
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .section{padding:80px 0;}
+  .section-label{
+    font-weight:800; color:var(--pink-deep); text-transform:uppercase;
+    font-size:0.8rem; letter-spacing:0.08em; margin-bottom:10px;
+  }
+  .section h2{font-size:clamp(1.8rem,3.5vw,2.6rem); margin-bottom:44px; max-width:640px;}
+
+  .steps{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .step{
+    background:var(--white); border:2px solid var(--ink); border-radius:20px;
+    padding:28px 24px; position:relative;
+    box-shadow:5px 5px 0 var(--ink);
+  }
+  .step .num{
+    font-family:'Baloo 2'; font-weight:800; font-size:2.4rem;
+    color:var(--cream-deep); -webkit-text-stroke:2px var(--ink);
+    margin-bottom:10px; display:block;
+  }
+  .step h3{font-size:1.2rem; margin-bottom:8px;}
+  .step p{color:var(--ink-soft); font-size:0.95rem; line-height:1.5;}
+
+  @media (max-width:760px){ .steps{grid-template-columns:1fr;} }
+
+  /* ---------- FAQ / TRUST ---------- */
+  .faq-section{background:var(--ink); color:var(--cream);}
+  .faq-section .section-label{color:var(--sun);}
+  .faq-section h2{color:var(--cream);}
+  .faq-item{
+    border-bottom:1px solid rgba(255,246,233,0.2);
+    padding:22px 0;
+  }
+  .faq-item summary{
+    cursor:pointer; font-family:'Baloo 2'; font-size:1.1rem; font-weight:600;
+    list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:'+'; font-size:1.6rem; color:var(--sun); flex-shrink:0; transition:transform .2s ease;
+  }
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{margin-top:12px; color:#C9C4E8; font-size:0.95rem; line-height:1.6; max-width:640px;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    text-align:center; padding:90px 24px;
+    background:linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
+  }
+  .final-cta h2{font-size:clamp(2rem,4vw,2.8rem); max-width:600px; margin:0 auto 18px;}
+  .final-cta p{color:var(--ink-soft); font-weight:500; margin-bottom:30px;}
+
+  footer{
+    background:var(--ink); color:#9d97c4; text-align:center;
+    padding:26px 24px; font-size:0.8rem;
+  }
+  footer b{color:var(--cream);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Bora <span>Ganhar</span> 💸</div>
+    <a href="#entrar" class="nav-cta">Quero participar</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Grupo aberto agora no Telegram</div>
+      <h1>Responde umas <span class="hl">perguntinhas</span>.<br>Recebe no PIX.</h1>
+      <p class="lead">Sem enrolação, sem "clique aqui pra ganhar iPhone". É pesquisa de verdade, de marca de verdade, pagando de verdade — direto na sua chave PIX.</p>
+      <div class="hero-ctas">
+        <a href="https://t.me/boraganhar9" class="btn-primary">Entrar no grupo →</a>
+        <a href="#como-funciona" class="btn-ghost">Como funciona</a>
+      </div>
+      <div class="trust-row">
+        <span>🔒 Sem taxa de entrada</span>
+        <span>⚡ Pix a partir de R$25</span>
+        <span>🇧🇷 Feito pra quem tá começando</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="phone-screen">
+        <div class="phone-header">
+          <div class="avatar">🚀</div>
+          <div>
+            <b>Bora Ganhar</b>
+            <small>online agora</small>
+          </div>
+        </div>
+        <div class="bubble them">Qual é a sua operadora de celular? 📱</div>
+        <div class="bubble me">Vivo!</div>
+        <div class="bubble them">Só mais 2 perguntinhas rápidas sobre compras online...</div>
+        <div class="bubble pix">💰 Caiu R$0,84 na sua conta!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="section-label">Como funciona</div>
+    <h2>Três passos, sem enrolação — e sem precisar instalar nada por enquanto.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Entra no grupo</h3>
+        <p>Você entra no grupo do Telegram e já começa a ver as pesquisas disponíveis no dia.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Responde com sinceridade</h3>
+        <p>Perguntas rápidas sobre consumo, hábitos e opiniões. Sem letra miúda, sem pegadinha.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Recebe no PIX</h3>
+        <p>O valor de cada pesquisa é somado no seu saldo. Ao bater o mínimo, você pede o saque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq-section">
+  <div class="wrap">
+    <div class="section-label">Antes que você pergunte</div>
+    <h2>É golpe? Como assim ganhar respondendo pergunta?</h2>
+
+    <details class="faq-item" open>
+      <summary>De onde vem esse dinheiro, afinal?</summary>
+      <p>Empresas pagam caro pra entender o que as pessoas pensam e consomem — é pesquisa de mercado de verdade. Elas pagam por resposta, e essa grana é repassada pra quem participa.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Preciso pagar alguma coisa pra entrar?</summary>
+      <p>Não. Nunca vai ser pedido nenhum valor de você pra participar. Se alguém pedir isso em seu nome, ignore e avise a gente.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Quanto dá pra ganhar por semana?</summary>
+      <p>Varia bastante — depende de quantas pesquisas aparecem pro seu perfil e quanto tempo você dedica. É uma renda extra, não uma renda principal.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Quando eu recebo?</summary>
+      <p>Assim que seu saldo bate o valor mínimo de saque, você solicita e recebe via PIX.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final-cta" id="entrar">
+  <h2>Bora testar? Tá liberado agora.</h2>
+  <p>Entra no grupo, dá uma olhada nas primeiras pesquisas e vê se compensa pra você.</p>
+  <a href="https://t.me/boraganhar9" class="btn-primary">Entrar no grupo do Telegram →</a>
+</section>
+
+<footer>
+  <b>Bora Ganhar</b> — um projeto de pesquisas remuneradas para quem quer uma renda extra sem complicação.
+</footer>
+
+</body>
+  </html>
+  
